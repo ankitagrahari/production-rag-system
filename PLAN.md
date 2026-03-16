@@ -1,0 +1,3 @@
+- Project phases and timeline
+- Day-by-day tasks
+- Checkpoints

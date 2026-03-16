@@ -1,0 +1,24 @@
+spring:
+  profile: dev
+
+# Ollama Configuration
+ollama:
+  url: http://localhost:11434
+  model: mistral
+  timeout-seconds: 30
+
+# Weaviate Configuration
+weaviate:
+  url: http://localhost:8080
+  api-key: ${WEAVIATE_API_KEY:}
+
+# Elasticsearch Configuration
+elasticsearch:
+  url: http://localhost:9200
+  username: ${ELASTICSEARCH_USERNAME:}
+  password: ${ELASTICSEARCH_PASSWORD:}
+
+# Logging
+logging:
+  level:
+    com.backendbrilliance.rag: DEBUG

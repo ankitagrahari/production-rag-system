@@ -1,0 +1,15 @@
+spring:
+  profile: prod
+
+# Anthropic Configuration (for later)
+anthropic:
+  api-key: ${ANTHROPIC_API_KEY}
+  model: claude-3-5-sonnet-20241022
+
+# Production Weaviate
+weaviate:
+  url: ${WEAVIATE_URL}
+
+# Production Elasticsearch
+elasticsearch:
+  url: ${ELASTICSEARCH_URL}

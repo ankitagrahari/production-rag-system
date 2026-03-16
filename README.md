@@ -1,0 +1,6 @@
+- Project name
+- Brief description
+- Tech stack
+- Quick start (how to run docker-compose, start application)
+- Project structure explanation
+- Next steps

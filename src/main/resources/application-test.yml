@@ -1,0 +1,13 @@
+spring:
+  profile: test
+
+# These will be overridden by TestContainers
+ollama:
+  url: http://localhost:11434
+  model: mistral
+
+weaviate:
+  url: http://localhost:8080
+
+elasticsearch:
+  url: http://localhost:9200
