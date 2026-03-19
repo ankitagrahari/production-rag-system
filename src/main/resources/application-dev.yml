@@ -1,24 +1,90 @@
+# Development-specific configuration
 spring:
-  profile: dev
+  config:
+    activate:
+      on-profile: dev
+  jpa:
+    hibernate:
+      ddl-auto: create-drop  # Recreate DB on startup
+    show-sql: false
+  h2:
+    console:
+      enabled: true  # Access H2 UI at http://localhost:8080/api/h2-console
+  devtools:
+    restart:
+      enabled: true
+    livereload:
+      enabled: false  # Can enable if using LiveReload browser extension
 
-# Ollama Configuration
-ollama:
-  url: http://localhost:11434
-  model: mistral
-  timeout-seconds: 30
-
-# Weaviate Configuration
-weaviate:
-  url: http://localhost:8080
-  api-key: ${WEAVIATE_API_KEY:}
-
-# Elasticsearch Configuration
-elasticsearch:
-  url: http://localhost:9200
-  username: ${ELASTICSEARCH_USERNAME:}
-  password: ${ELASTICSEARCH_PASSWORD:}
+# Server
+server:
+  port: 8000
 
 # Logging
 logging:
   level:
-    com.backendbrilliance.rag: DEBUG
+    root: INFO
+    org.backendbrilliance.rag: DEBUG
+    org.springframework.web: DEBUG
+    org.elasticsearch: INFO
+
+# =====================================================
+# RAG SYSTEM CONFIGURATION (Development)
+# =====================================================
+
+# Ollama Configuration (Free LLM running locally)
+ollama:
+  url: http://localhost:11434
+  model: mistral
+  timeout-seconds: 30
+  pool:
+    max-connections: 20
+    min-idle: 5
+
+# Weaviate Configuration (Vector DB running locally)
+weaviate:
+  url: http://localhost:8080
+  scheme: http
+  port: 8080
+  api-key: # Leave empty for local dev
+  timeout-seconds: 10
+  pool:
+    max-connections: 20
+    min-idle: 5
+
+# Elasticsearch Configuration (BM25 running locally)
+elasticsearch:
+  url: http://localhost:9200
+  scheme: http
+  port: 9200
+  username: # Leave empty for local dev
+  password: # Leave empty for local dev
+  timeout-seconds: 10
+  pool:
+    max-connections: 20
+    min-idle: 5
+
+# Embeddings Configuration (using Ollama)
+embeddings:
+  provider: ollama
+  model: nomic-embed-text
+  url: http://localhost:11434
+  batch-size: 10
+  cache-embeddings: true
+
+# RAG System Configuration
+rag:
+  retrieval:
+    top-k: 50
+    rerank: true
+    rerank-top-k: 10
+  generation:
+    model: mistral
+    max-tokens: 1024
+    temperature: 0.7
+  cost-tracking:
+    enabled: true
+    log-per-query: true
+  cache:
+    enabled: true
+    ttl-minutes: 60

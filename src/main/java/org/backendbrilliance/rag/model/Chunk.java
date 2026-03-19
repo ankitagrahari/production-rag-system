@@ -1,14 +1,12 @@
 package org.backendbrilliance.rag.model;
 
-import lombok.Getter;
+import lombok.Data;
 import lombok.RequiredArgsConstructor;
-import lombok.Setter;
 import lombok.ToString;
 
 import java.util.Map;
 
-@Setter
-@Getter
+@Data
 @RequiredArgsConstructor
 @ToString
 public class Chunk {
@@ -16,7 +14,9 @@ public class Chunk {
     private String id;
     private String documentId;
     private String text;
-    private float[] embeddings;
-    private int positions;
+    private float[] embedding;
+    private int position;
+    private int tokenCount;
+    private double relevanceScore;
     private Map<String, String> metadata;
 }

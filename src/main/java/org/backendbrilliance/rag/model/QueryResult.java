@@ -1,23 +1,21 @@
 package org.backendbrilliance.rag.model;
 
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
-import lombok.ToString;
+import lombok.*;
 
 import java.util.List;
 
-@Getter
-@Setter
-@RequiredArgsConstructor
-@ToString
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class QueryResult {
 
     private String query;
-    private List<Chunk> chunks;
+    private List<Chunk> retrievedChunks;
     private String answer;
-    private long tokenUsed;
-    private double costEstimate;
-    private long latencyMS;
+    private long totalTokensUsed;
+    private double totalCost;
+    private long totalLatencyMs;
     private double confidenceScore;
+    private GenerationMetrics generationMetrics;
 }

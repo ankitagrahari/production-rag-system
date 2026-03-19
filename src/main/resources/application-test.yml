@@ -1,13 +1,67 @@
+# Test-specific configuration
 spring:
-  profile: test
+  config:
+    activate:
+      on-profile: test
+  jpa:
+    hibernate:
+      ddl-auto: create-drop  # Fresh DB per test
+    show-sql: false
+    properties:
+      hibernate:
+        generate_statistics: false
 
-# These will be overridden by TestContainers
+# Server (tests don't use HTTP, but Spring needs a port)
+server:
+  port: 0  # Random port (prevents conflicts)
+
+# Logging (less verbose for tests)
+logging:
+  level:
+    root: WARN
+    org.backendbrilliance.rag: INFO
+    org.springframework: WARN
+
+# =====================================================
+# RAG SYSTEM CONFIGURATION (Testing)
+# =====================================================
+
+# Ollama Configuration
+# TestContainers will set these dynamically
 ollama:
   url: http://localhost:11434
   model: mistral
+  timeout-seconds: 30
 
+# Weaviate Configuration
+# TestContainers will set these dynamically
 weaviate:
   url: http://localhost:8080
+  scheme: http
+  api-key: # Leave empty for tests
 
+# Elasticsearch Configuration
+# TestContainers will set these dynamically
 elasticsearch:
   url: http://localhost:9200
+  scheme: http
+
+# Embeddings
+embeddings:
+  provider: ollama
+  model: nomic-embed-text
+  url: http://localhost:11434
+  cache-embeddings: false  # Don't cache during tests
+
+# RAG System (minimal for tests)
+rag:
+  retrieval:
+    top-k: 10
+    rerank: false
+  generation:
+    model: mistral
+    max-tokens: 256
+  cost-tracking:
+    enabled: false  # Don't track costs in tests
+  cache:
+    enabled: false

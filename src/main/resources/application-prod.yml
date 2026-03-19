@@ -1,15 +1,98 @@
+# Production configuration
 spring:
-  profile: prod
+  config:
+    activate:
+      on-profile: prod
+  jpa:
+    hibernate:
+      ddl-auto: validate  # Never auto-create schema in prod!
+    show-sql: false
 
-# Anthropic Configuration (for later)
+# Server
+server:
+  port: ${SERVER_PORT:8080}
+
+# Logging (minimal in prod)
+logging:
+  level:
+    root: WARN
+    org.backendbrilliance.rag: INFO
+    org.springframework: WARN
+  file:
+    name: /var/log/rag-system/application.log
+    max-size: 100MB
+    max-history: 30
+    total-size-cap: 1GB
+
+# =====================================================
+# RAG SYSTEM CONFIGURATION (Production)
+# =====================================================
+
+# Anthropic SDK Configuration (Claude API)
 anthropic:
-  api-key: ${ANTHROPIC_API_KEY}
+  api-key: ${ANTHROPIC_API_KEY}  # Must be set as environment variable
   model: claude-3-5-sonnet-20241022
+  timeout-seconds: 30
+  pool:
+    max-connections: 50
 
-# Production Weaviate
+# Weaviate Configuration (Cloud)
 weaviate:
-  url: ${WEAVIATE_URL}
+  url: ${WEAVIATE_URL}  # e.g., https://cluster-xxxxx.weaviate.cloud
+  scheme: https
+  api-key: ${WEAVIATE_API_KEY}
+  timeout-seconds: 10
+  pool:
+    max-connections: 50
 
-# Production Elasticsearch
+# Elasticsearch Configuration (Cloud)
 elasticsearch:
-  url: ${ELASTICSEARCH_URL}
+  url: ${ELASTICSEARCH_URL}  # e.g., https://elasticsearch.example.com
+  scheme: https
+  username: ${ELASTICSEARCH_USERNAME}
+  password: ${ELASTICSEARCH_PASSWORD}
+  timeout-seconds: 10
+  pool:
+    max-connections: 50
+
+# Embeddings Configuration (using Anthropic)
+embeddings:
+  provider: anthropic
+  model: text-embedding-3-small
+  api-key: ${ANTHROPIC_API_KEY}
+  batch-size: 100  # Larger batch in prod
+  cache-embeddings: true
+
+# RAG System (optimized for production)
+rag:
+  retrieval:
+    top-k: 50
+    rerank: true
+    rerank-top-k: 10
+  generation:
+    model: claude-3-5-sonnet-20241022
+    max-tokens: 1024
+    temperature: 0.7
+  cost-tracking:
+    enabled: true
+    log-per-query: false  # Don't log every query
+  cache:
+    enabled: true
+    ttl-minutes: 360  # Longer cache in prod
+
+# Management (production security)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when-authorized
+    shutdown:
+      enabled: true  # Can shut down gracefully
+  metrics:
+    export:
+      prometheus:
+        enabled: true
