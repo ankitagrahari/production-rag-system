@@ -1,5 +1,7 @@
 package org.backendbrilliance.rag.service;
 
+import reactor.core.publisher.Mono;
+
 public interface LLMClient {
 
     /**
@@ -7,7 +9,7 @@ public interface LLMClient {
      * @param prompt The input prompt
      * @return Generated response text
      */
-    String generate(String prompt);
+    Mono<String> generate(String prompt);
 
     /**
      * Generate with system context
@@ -15,14 +17,14 @@ public interface LLMClient {
      * @param userPrompt User query
      * @return Generated response
      */
-    String generate(String systemPrompt, String userPrompt);
+    Mono<String> generate(String systemPrompt, String userPrompt);
 
     /**
      * Estimate token count for cost calculation
      * @param text Input text
      * @return Estimated token count
      */
-    double estimateTokens(String text);
+    long estimateTokens(String text);
 
     /**
      * Get model name
@@ -34,5 +36,5 @@ public interface LLMClient {
      * Check if LLM is available/healthy
      * @return true if ready to use
      */
-    boolean isHealthy();
+    Mono<Boolean> isHealthy();
 }

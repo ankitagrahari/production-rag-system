@@ -1,12 +1,12 @@
 package org.backendbrilliance.rag.model;
 
-import lombok.Data;
-import lombok.RequiredArgsConstructor;
-import lombok.ToString;
+import lombok.*;
 
 @Data
-@RequiredArgsConstructor
+@AllArgsConstructor
+@NoArgsConstructor
 @ToString
+@Builder
 public class GenerationMetrics {
 
     private String model;

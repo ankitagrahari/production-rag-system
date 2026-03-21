@@ -8,7 +8,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 
 @Slf4j
 @Configuration
-public class OllamaConfig {
+public class LLMConfig {
     /**
      * WebClient for making HTTP requests to LLM services
      * Non-blocking, reactive HTTP client

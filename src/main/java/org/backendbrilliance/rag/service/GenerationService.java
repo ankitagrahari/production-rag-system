@@ -2,6 +2,7 @@ package org.backendbrilliance.rag.service;
 
 import org.backendbrilliance.rag.model.Chunk;
 import org.backendbrilliance.rag.model.GenerationMetrics;
+import reactor.core.publisher.Mono;
 
 import java.util.List;
 
@@ -17,7 +18,7 @@ public interface GenerationService {
      * @param chunks Retrieved context
      * @return Generated answer
      */
-    String generate(String query, List<Chunk> chunks);
+    Mono<String> generate(String query, List<Chunk> chunks);
 
     /**
      * Generate with explicit prompt template
@@ -26,7 +27,7 @@ public interface GenerationService {
      * @param context Retrieved context
      * @return Generated answer
      */
-    String generate(String systemPrompt, String query, List<Chunk> context);
+    Mono<String> generate(String systemPrompt, String query, List<Chunk> context);
 
     /**
      * Get metrics from last generation
@@ -38,5 +39,5 @@ public interface GenerationService {
      * Check if generation service is healthy
      * @return true if LLM is available
      */
-    boolean isHealthy();
+    Mono<Boolean> isHealthy();
 }

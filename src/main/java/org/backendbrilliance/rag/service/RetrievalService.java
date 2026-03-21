@@ -1,6 +1,7 @@
 package org.backendbrilliance.rag.service;
 
 import org.backendbrilliance.rag.model.Chunk;
+import reactor.core.publisher.Mono;
 
 import java.util.List;
 
@@ -17,6 +18,7 @@ public interface RetrievalService {
      * @return List of relevant chunks
      */
     List<Chunk> retrieve(String query, int topK);
+    Mono<List<Chunk>> retrieveAsync(String query, int topK);
 
     /**
      * Vector search only (semantic)
@@ -25,6 +27,7 @@ public interface RetrievalService {
      * @return Chunks sorted by relevance
      */
     List<Chunk> vectorSearch(String query, int topK);
+    Mono<List<Chunk>> vectorSearchAsync(String query, int topK);
 
     /**
      * BM25 search only (keyword-based)
@@ -33,10 +36,11 @@ public interface RetrievalService {
      * @return Chunks sorted by relevance
      */
     List<Chunk> bm25Search(String query, int topK);
+    Mono<List<Chunk>> bm25SearchAsync(String query, int topK);
 
     /**
      * Check if retrieval service is healthy
      * @return true if both Weaviate and Elasticsearch are available
      */
-    boolean isHealthy();
+    Mono<Boolean> isHealthy();
 }
